@@ -1,0 +1,11 @@
+{
+  "links": {
+    "support_server": "https://discord.gg/kTavknSvrZ",
+    "patreon": "https://www.patreon.com/cw/ditto_bot/membership",
+    "topgg": "https://top.gg/bot/1184522495034937364",
+    "topgg_vote": "https://top.gg/bot/1184522495034937364/vote",
+    "topgg_review": "https://top.gg/bot/1184522495034937364#reviews",
+    "invite": "https://discord.com/oauth2/authorize?client_id=1184522495034937364&permissions=8&integration_type=0&scope=bot",
+    "web_url": "https://dittobot.app"
+  }
+}
