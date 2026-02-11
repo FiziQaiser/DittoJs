@@ -13,7 +13,7 @@ const config = require("../config.json");
 
 const WEBHOOK_URL = process.env.GUILD_CREATE_WEBHOOK_URL;
 
-// Bot URLs from config
+// URLs from config
 const WEB_URL = config.links.web_url;
 const TOPGG_LINK = config.links.topgg_vote;
 const SUPPORT_SERVER_LINK = config.links.support_server;
@@ -77,16 +77,16 @@ async function sendWelcomeDM(user, client) {
     );
 
     await user.send({ embeds: [welcomeEmbed], components: [row] });
-    logger.info(`Sent welcome DM to ${user.tag} (ID: ${user.id})`);
+    logger.info(`Sent welcome DM | ${user.id} | ${user.tag}`);
   } catch (err) {
     if (err.code === 50007) {
       // Cannot send messages to this user (DMs closed)
       logger.warn(
-        `Could not send welcome DM to ${user.tag} (ID: ${user.id}) - DMs are closed`,
+        `Could not send welcome DM | ${user.id} | ${user.tag} - DMs are closed`,
       );
     } else {
       logger.error(
-        `Error sending welcome DM to ${user.tag} (ID: ${user.id}):`,
+        `Error sending welcome DM | ${user.id} | ${user.tag}:`,
         err,
       );
     }
