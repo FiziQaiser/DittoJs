@@ -1,10 +1,11 @@
 const { createLogger, transports, format } = require("winston");
 const { Logtail } = require("@logtail/node");
 const { LogtailTransport } = require("@logtail/winston");
+require("dotenv").config();
 
 // ------------------ Logtail ------------------ //
 const logtail = new Logtail(process.env.BETTER_STACK_TOKEN, {
-  endpoint: "https://s1728169.eu-fsn-3.betterstackdata.com",
+  endpoint: process.env.BETTER_STACK_INGESTING_HOST,
 });
 
 // ------------------ Shared Helpers ------------------ //
