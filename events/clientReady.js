@@ -11,6 +11,6 @@ module.exports = {
       event: "guild_count",
       properties: { count: client.guilds.cache.size },
     });
-    logger.info(`Ready! Logged in as ${client.user.tag}`);
+    logger.info(`SHARD ${client.shard?.ids[0] ?? 0} | Ready! Logged in as ${client.user.tag}`);
   },
 };

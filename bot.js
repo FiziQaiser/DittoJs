@@ -28,14 +28,14 @@ for (const folder of commandFolders) {
 		// Set a new item in the Collection with the key as the command name and the value as the exported module
 		if ('data' in command && 'execute' in command) {
 			client.commands.set(command.data.name, command);
-      logger.info(`Loaded command: ${command.data.name}`);
+      logger.info(`SHARD ${client.shard?.ids[0] ?? 0} | Loaded command: ${command.data.name}`);
 		} else {
 			logger.warn(`The command at ${filePath} is missing a required "data" or "execute" property.`);
 		}
 	}
 }
 
-logger.info(`Loaded ${client.commands.size} command(s)`);
+logger.info(`SHARD ${client.shard?.ids[0] ?? 0} | Loaded ${client.commands.size} command(s)`);
 
 // ------------------ Event Handling ------------------ //
 const eventsPath = path.join(__dirname, "events");
@@ -48,13 +48,13 @@ for (const file of eventFiles) {
   const event = require(filePath);
   if (event.once) {
     client.once(event.name, (...args) => event.execute(...args));
-    logger.info(`Registered one-time event: ${event.name}`);
+    logger.info(`SHARD ${client.shard?.ids[0] ?? 0} | Registered event: ${event.name}`);
   } else {
     client.on(event.name, (...args) => event.execute(...args));
-    logger.info(`Registered event: ${event.name}`);
+    logger.info(`SHARD ${client.shard?.ids[0] ?? 0} | Registered event: ${event.name}`);
   }
 }
-logger.info(`Loaded ${eventFiles.length} event(s)`);
+logger.info(`SHARD ${client.shard?.ids[0] ?? 0} | Loaded ${eventFiles.length} event(s)`);
 
 // ------------------ Login ------------------ //
 client.login(process.env.BOT_TOKEN);
